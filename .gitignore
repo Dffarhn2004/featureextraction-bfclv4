@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+datasets/raw/
+datasets/processed/
+datasets/metadata/
+reports/dataset_audit.json
+reports/extraction_report.json
