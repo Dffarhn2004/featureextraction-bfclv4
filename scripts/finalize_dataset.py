@@ -522,7 +522,13 @@ def run(root: Path, batch_size: int = 32):
     )
     if ordered_ids_hash != baseline["ordered_task_id_sha256"]:
         raise ValueError("task IDs/order differ from the audited v0.1 baseline")
-    if audit["exact_duplicate_groups"] != baseline["exact_duplicate_task_groups"]:
+    extracted_exact_groups = {
+        tuple(sorted(group)) for group in audit["exact_duplicate_groups"]
+    }
+    baseline_exact_groups = {
+        tuple(sorted(group)) for group in baseline["exact_duplicate_task_groups"]
+    }
+    if extracted_exact_groups != baseline_exact_groups:
         raise ValueError("exact-duplicate audit differs from the v0.1 source baseline")
 
     model_info = HfApi().model_info(MODEL_ID, revision=MODEL_REVISION)
