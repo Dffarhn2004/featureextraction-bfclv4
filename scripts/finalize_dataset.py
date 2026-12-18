@@ -741,7 +741,7 @@ def run(root: Path, batch_size: int = 32):
     for feature in ("total_top_level_parameter_count", "required_top_level_parameter_count"):
         if feature not in read_matrix:
             raise ValueError(f"required structural feature missing: {feature}")
-    corr = numeric_structural.corr()
+    corr = structural_numeric.corr()
     high_corr = []
     for i, left in enumerate(corr.columns):
         for right in corr.columns[i + 1:]:
@@ -975,7 +975,7 @@ def run(root: Path, batch_size: int = 32):
         "constant_structural_features": constant_features,
         "exact_duplicate_feature_pairs": exact_dup_features,
         "structural_pearson_pairs_abs_ge_0_95": high_corr,
-        "structural_numeric_summary": numeric_structural.describe().to_dict(),
+        "structural_numeric_summary": structural_numeric.describe().to_dict(),
         "semantic_embedding_summary": vector_report,
         "semantic_similarity_summary": semantic_similarity_summary,
         "language_counts": dict(sorted(language_counts.items())),
