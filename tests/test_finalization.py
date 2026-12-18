@@ -59,7 +59,7 @@ def test_structure_uses_exact_tokenizer_counts_and_chunk_count():
     assert features["instruction_encoder_input_token_count"] > features["instruction_encoder_content_token_count"]
     assert features["instruction_encoder_chunk_count"] > 1
     assert features["tool_schema_encoder_content_token_count"] > 0
-    assert features["tool_schema_encoder_chunk_count"] == len(schemas)
+    assert features["tool_encoder_chunk_count"] == len(schemas)
     assert features["required_top_level_parameter_count"] == 1
     assert features["schema_enum_definition_count"] == 1
 
