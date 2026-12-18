@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from finalize_dataset import (  # noqa: E402
     CATEGORIES,
     extract_structure,
+    build_model_input_ids,
     load_dataset,
     near_duplicate_audit,
     plan_token_chunks,
@@ -22,6 +23,11 @@ class WhitespaceTokenizer:
     @staticmethod
     def encode(text, add_special_tokens=False):
         return list(range(len(text.split())))
+
+
+class SpecialTokenTokenizer:
+    cls_token_id = 0
+    sep_token_id = 2
 
 
 def task(task_id, question, function=None, category="live_simple"):
@@ -42,6 +48,10 @@ def test_chunk_plan_covers_every_token_and_respects_limit():
     assert all(len(chunk) + 2 <= 12 for chunk, _ in chunks)
     assert sum(weight for _, weight in chunks) == len(tokens)
     assert set(token for chunk, _ in chunks for token in chunk) == set(tokens)
+
+
+def test_tokenizer_special_tokens_are_added_for_transformers_v5_backend():
+    assert build_model_input_ids(SpecialTokenTokenizer(), [11, 12]) == [0, 11, 12, 2]
 
 
 def test_structure_uses_exact_tokenizer_counts_and_chunk_count():

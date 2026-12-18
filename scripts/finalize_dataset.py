@@ -107,6 +107,26 @@ def plan_token_chunks(token_ids: list[int], max_positions: int,
     return result
 
 
+def build_model_input_ids(tokenizer, content_ids: list[int]) -> list[int]:
+    """Wrap token IDs with this model's required special tokens across HF APIs."""
+    builder = getattr(tokenizer, "build_inputs_with_special_tokens", None)
+    if callable(builder):
+        return builder(content_ids)
+    cls_id = getattr(tokenizer, "cls_token_id", None)
+    sep_id = getattr(tokenizer, "sep_token_id", None)
+    if cls_id is not None and sep_id is not None:
+        # XLM-R / multilingual E5 uses <s> content </s> (two special tokens).
+        return [int(cls_id), *content_ids, int(sep_id)]
+    prepare = getattr(tokenizer, "prepare_for_model", None)
+    if callable(prepare):
+        prepared = prepare(
+            content_ids, add_special_tokens=True, truncation=False,
+            return_attention_mask=False, return_token_type_ids=False,
+        )
+        return list(prepared["input_ids"])
+    raise ValueError("tokenizer has no supported model-input special-token API")
+
+
 def load_dataset(raw_dir: Path):
     rows, counts, issues = [], {}, []
     ids, fingerprints = set(), collections.defaultdict(list)
@@ -429,7 +449,7 @@ def encode_items(items: dict, tokenizer, model, device: str, batch_size: int = 3
         ids = tokenizer.encode(prefix + text, add_special_tokens=False)
         chunks = plan_token_chunks(ids, max_positions, special_count)
         for chunk_ids, weight in chunks:
-            seq = tokenizer.build_inputs_with_special_tokens(chunk_ids)
+            seq = build_model_input_ids(tokenizer, chunk_ids)
             if len(seq) > max_positions:
                 raise ValueError("planned embedding input exceeds model position limit")
             chunk_inputs.append(seq)
