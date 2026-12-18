@@ -28,6 +28,7 @@ FORBIDDEN_X_COLUMNS = {
     "task_id", "row_index", "category", "source_filename", "leakage_group_id",
     "label", "target", "answer", "ground_truth", "execution_result",
 }
+FORBIDDEN_KEYED_X_COLUMNS = FORBIDDEN_X_COLUMNS - {"task_id"}
 
 
 def _require(condition: bool, message: str):
@@ -90,7 +91,7 @@ def validate(root: Path, expected_rows: int = EXPECTED_TOTAL) -> dict:
     _require(combined.columns.tolist() == ["task_id", *expected_features], "keyed X columns differ from manifest")
     _require(matrix.shape == (expected_rows, len(expected_features)), "X shape differs from manifest")
     _require(not (FORBIDDEN_X_COLUMNS & set(matrix.columns)), "X contains metadata, label, or target fields")
-    _require(not (FORBIDDEN_X_COLUMNS & set(combined.columns)), "keyed X contains forbidden fields")
+    _require(not (FORBIDDEN_KEYED_X_COLUMNS & set(combined.columns)), "keyed X contains metadata, label, or target fields")
     _require("instruction_language" in matrix.columns, "language feature missing")
     _require("instruction_embedding" in matrix.columns and "tool_embedding" in matrix.columns, "semantic vectors missing")
     for column in expected_features:

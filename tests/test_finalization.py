@@ -15,6 +15,10 @@ from finalize_dataset import (  # noqa: E402
     near_duplicate_audit,
     plan_token_chunks,
 )
+from validate_final_dataset import (  # noqa: E402
+    FORBIDDEN_KEYED_X_COLUMNS,
+    FORBIDDEN_X_COLUMNS,
+)
 
 
 class WhitespaceTokenizer:
@@ -52,6 +56,12 @@ def test_chunk_plan_covers_every_token_and_respects_limit():
 
 def test_tokenizer_special_tokens_are_added_for_transformers_v5_backend():
     assert build_model_input_ids(SpecialTokenTokenizer(), [11, 12]) == [0, 11, 12, 2]
+
+
+def test_task_id_is_allowed_only_as_a_keyed_join_column():
+    assert "task_id" in FORBIDDEN_X_COLUMNS
+    assert "task_id" not in FORBIDDEN_KEYED_X_COLUMNS
+    assert {"category", "source_filename", "label"} <= FORBIDDEN_KEYED_X_COLUMNS
 
 
 def test_structure_uses_exact_tokenizer_counts_and_chunk_count():
