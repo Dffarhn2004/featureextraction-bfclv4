@@ -1,0 +1,156 @@
+{
+  "baseline_id": "feature-extraction-v0.1",
+  "artifact": {
+    "filename": "github-actions-artifact-17213977010.zip",
+    "sha256": "e7a9b8ae17c6907238bb890ac3649c84057c5919500e15e47376f3c2954de49e"
+  },
+  "source_repository": "ShishirPatil/gorilla",
+  "source_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "source_files": {
+    "BFCL_v4_simple_python.json": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+    "BFCL_v4_simple_java.json": "13d2303a125b08754f0e41995b9273b5005fa8ed8ebfaa24ef53b4d83c4b5c6e",
+    "BFCL_v4_simple_javascript.json": "329e67fedf79a6243d93dbda4b388d12bd2d31f1f2163d92cb6ef676d1764f44",
+    "BFCL_v4_multiple.json": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+    "BFCL_v4_parallel.json": "19f51a82eff42e5d62541aa500115a056eb78f437c2ba1f10415fd7c8e5dda84",
+    "BFCL_v4_parallel_multiple.json": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+    "BFCL_v4_live_simple.json": "1af2ac87dca47556db7b7e37e51e28b459a38b594e3c7b3c792b4903598ca0c4",
+    "BFCL_v4_live_multiple.json": "fd8ccfad4d911420d0e3341dbe2fff77d1d341da934248b9bb2bda24ab3a10c8",
+    "BFCL_v4_live_parallel.json": "6c26e9fdc3350cf596e6d1ea9c179cbff834761bccf562f4141ed29a839ca421",
+    "BFCL_v4_live_parallel_multiple.json": "21d4b9319c1faac431e22757b367ea28917fe467364c3a4b17f16ec06d4f6e79",
+    "BFCL_v4_irrelevance.json": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+    "BFCL_v4_live_irrelevance.json": "6559fda2beaceb609a2cd2e504c65b4a56cb448e1ef88fddfd199e163d163349",
+    "BFCL_v4_live_relevance.json": "e03f9e241657a137cba48a89ee12f47bf3fcb7e4f6274263e9c699a0c974203a"
+  },
+  "task_count": 3641,
+  "unique_task_ids": 3641,
+  "ordered_task_id_sha256": "220ef715ce2027e66fc26033e53585c37ba7690e217f4f877537762b61941570",
+  "category_counts": {
+    "simple_python": 400,
+    "simple_java": 100,
+    "simple_javascript": 50,
+    "multiple": 200,
+    "parallel": 200,
+    "parallel_multiple": 200,
+    "live_simple": 258,
+    "live_multiple": 1053,
+    "live_parallel": 16,
+    "live_parallel_multiple": 24,
+    "irrelevance": 240,
+    "live_irrelevance": 884,
+    "live_relevance": 16
+  },
+  "table_shapes": {
+    "structural_features.parquet": [
+      3641,
+      30
+    ],
+    "semantic_features.parquet": [
+      3641,
+      7
+    ],
+    "combined_features.parquet": [
+      3641,
+      36
+    ]
+  },
+  "baseline_model": {
+    "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision_recorded": false,
+    "max_sequence_length": 128,
+    "embedding_dimensions": 384
+  },
+  "structural_numeric_missing_cells": 0,
+  "semantic_missing_by_column": {
+    "task_id": 0,
+    "instruction_embedding": 0,
+    "tool_embedding": 0,
+    "mean_instruction_tool_similarity": 4,
+    "max_instruction_tool_similarity": 4,
+    "std_instruction_tool_similarity": 4,
+    "embedding_model": 0
+  },
+  "instruction_embedding_norm_range": [
+    0.9999998828949241,
+    1.0000001238082457
+  ],
+  "tool_embedding_norm_range_all_rows": [
+    0.0,
+    1.0000000926287729
+  ],
+  "exact_duplicate_structural_feature_pairs": [
+    [
+      "instruction_word_count",
+      "instruction_token_count_proxy"
+    ]
+  ],
+  "high_correlation_structural_pairs_abs_ge_0_95": [
+    {
+      "feature_a": "instruction_character_count",
+      "feature_b": "instruction_word_count",
+      "pearson_r": 0.981406205495824
+    },
+    {
+      "feature_a": "instruction_character_count",
+      "feature_b": "instruction_token_count_proxy",
+      "pearson_r": 0.981406205495824
+    },
+    {
+      "feature_a": "instruction_word_count",
+      "feature_b": "instruction_token_count_proxy",
+      "pearson_r": 1.0
+    },
+    {
+      "feature_a": "total_parameter_count",
+      "feature_b": "tool_schema_character_count",
+      "pearson_r": 0.9802649321273196
+    },
+    {
+      "feature_a": "total_parameter_count",
+      "feature_b": "tool_schema_token_count_proxy",
+      "pearson_r": 0.9776473586438218
+    },
+    {
+      "feature_a": "tool_schema_character_count",
+      "feature_b": "tool_schema_token_count_proxy",
+      "pearson_r": 0.9981558769252878
+    }
+  ],
+  "exact_duplicate_task_groups": [
+    [
+      "live_simple_29-7-2",
+      "live_irrelevance_118-7-8"
+    ],
+    [
+      "live_simple_176-102-0",
+      "live_irrelevance_567-175-0"
+    ],
+    [
+      "live_multiple_262-125-1",
+      "live_irrelevance_565-173-0"
+    ],
+    [
+      "live_irrelevance_194-32-7",
+      "live_irrelevance_195-32-8"
+    ],
+    [
+      "live_irrelevance_211-34-0",
+      "live_irrelevance_212-34-1"
+    ],
+    [
+      "live_irrelevance_219-34-8",
+      "live_irrelevance_220-34-9"
+    ]
+  ],
+  "known_feature_issues": [
+    "instruction_token_count_proxy is an exact duplicate of instruction_word_count",
+    "category and source_filename were included in baseline combined_features; remove from X",
+    "derived parameter features overlap mathematically (optional=total-required; averages/ratios)",
+    "baseline model revision was not recorded; 128-token SentenceTransformer limit makes long inputs susceptible to truncation",
+    "near-duplicate leakage audit had not been run"
+  ],
+  "limitations": [
+    "v0.1 did not record tokenizer revision or truncation counts",
+    "v0.1 did not include token-level chunk coverage audit",
+    "this profile is derived from the actual downloaded Actions artifact; it does not claim unavailable measurements"
+  ]
+}
