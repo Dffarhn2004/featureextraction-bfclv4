@@ -1,0 +1,7 @@
+requests>=2.31,<3
+numpy>=1.26,<3
+pandas>=2.2,<3
+pyarrow>=16,<24
+sentence-transformers>=3,<6
+pytest>=8,<10
+tabulate>=0.9,<1
