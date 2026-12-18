@@ -1,0 +1,11 @@
+# Pinned, input-only CARE Phase 1 workflow dependencies.
+requests==2.34.2
+numpy==2.4.6
+pandas==2.3.3
+pyarrow==23.0.1
+transformers==5.27.1
+huggingface-hub==2.8.0
+scikit-learn==1.9.1
+langdetect==1.0.9
+pytest==9.2.0
+tabulate==0.10.0
